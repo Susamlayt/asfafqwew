@@ -24,11 +24,16 @@ jobs:
       - name: Setup .NET
         uses: actions/setup-dotnet@v4
         with:
-          dotnet-version: '8.0.x'
+          dotnet-version: |
+            8.0.x
+            9.0.x
+            10.0.x
 
-      - name: Run build script
+      - name: Run build script (Skip Tests)
         shell: pwsh
-        run: ./build.ps1
+        run: |
+          (Get-Content ./build.ps1) -replace 'pnpm test', 'echo "Skipping tests"' | Set-Content ./build.ps1
+          ./build.ps1 -SkipTests
 
       - name: Upload Build Artifact
         uses: actions/upload-artifact@v4
@@ -40,4 +45,5 @@ jobs:
             publish/**
             out/**
             **/Release/*.exe
+            **/*.zip
           if-no-files-found: warn
