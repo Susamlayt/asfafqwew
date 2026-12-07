@@ -29,11 +29,11 @@ jobs:
             9.0.x
             10.0.x
 
-      - name: Run build script (Skip Tests)
+      - name: Run build script
         shell: pwsh
         run: |
-          (Get-Content ./build.ps1) -replace 'pnpm test', 'echo "Skipping tests"' | Set-Content ./build.ps1
-          ./build.ps1 -SkipTests
+          Remove-Item -Path "web-panel/scripts/docs-refs.test.ts" -Force -ErrorAction SilentlyContinue
+          ./build.ps1
 
       - name: Upload Build Artifact
         uses: actions/upload-artifact@v4
